@@ -27,24 +27,20 @@ jobs:
         mkdir -p ./rules/rule-sets
     - name: Get GlobalMedia Rule-sets
       env:
-        GLOBAL_MEDIA_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia_Classical.yaml
+        GLOBAL_MEDIA_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/GlobalMedia/GlobalMedia_All.list
       run: |
         cd ./rules/rule-sets
-        curl -sSL -4 --connect-timeout 10 $GLOBAL_MEDIA_URL -o global-media.yaml
-        echo 'payload:' > global-media-domain.yaml
-        echo 'payload:' > global-media-ip.yaml
-        cat global-media.yaml | grep 'DOMAIN' >> global-media-domain.yaml
-        cat global-media.yaml | grep 'IP-CIDR' >> global-media-ip.yaml
-        rm global-media.yaml
+        curl -sSL -4 --connect-timeout 10 $GLOBAL_MEDIA_URL -o global-media.list
+        cat global-media.list | grep 'DOMAIN' >> global-media-domain.list
+        cat global-media.list | grep 'IP-CIDR' >> global-media-ip.list
+        rm global-media.list
     - name: Get Google Rule-sets
       env:
-        GOOGLE_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+        GOOGLE_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Google/Google.list
       run: |
         cd ./rules/rule-sets
-        echo 'payload:' > google-domain.yaml
-        echo 'payload:' > google-ip.yaml
-        curl -sSL -4 --connect-timeout 10 $GOOGLE_URL -o - | grep 'DOMAIN' >> google-domain.yaml
-        curl -sSL -4 --connect-timeout 10 $GOOGLE_URL -o - | grep 'IP-CIDR' >> google-ip.yaml
+        curl -sSL -4 --connect-timeout 10 $GOOGLE_URL -o - | grep 'DOMAIN' >> google-domain.list
+        curl -sSL -4 --connect-timeout 10 $GOOGLE_URL -o - | grep 'IP-CIDR' >> google-ip.list
     - name: Get Apple Rule-sets
       env:
         APPLE_LOYAL_URL: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/refs/heads/release/ruleset/apple.txt
@@ -55,42 +51,42 @@ jobs:
         curl -sSL -4 --connect-timeout 10 $APPLE_BLACK_URL -o - | grep -v '#' >> apple-direct.list
     - name: Get DouYin Rule-sets
       env:
-        DOUYIN_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml
+        DOUYIN_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/DouYin/DouYin.list
       run: |
         cd ./rules/rule-sets
-        echo 'payload:' > douyin-domain.yaml
-        curl -sSL -4 --connect-timeout 10 $DOUYIN_URL -o - | grep 'DOMAIN' >> douyin-domain.yaml
+        curl -sSL -4 --connect-timeout 10 $DOUYIN_URL -o - | grep 'DOMAIN' >> douyin-domain.list
     - name: Get Proxy Rule-sets
       env:
-        PROXY_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ProxyLite/ProxyLite.yaml
+        PROXY_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/ProxyLite/ProxyLite.list
       run: |
         cd ./rules/rule-sets
-        echo 'payload:' > proxy-domain.yaml
         curl -sSL -4 --connect-timeout 10 $PROXY_URL -o - \
         | grep 'DOMAIN' \
         | egrep -v 'DOMAIN.*(,|\.)[0-9]+\.[A-Za-z]+$' \
-        | egrep -v 'DOMAIN.*(,|\.)[A-Za-z]*[0-9]{4,}[A-Za-z]*\.[A-Za-z]+$' >> proxy-domain.yaml
+        | egrep -v 'DOMAIN.*(,|\.)[A-Za-z]*[0-9]{4,}[A-Za-z]*\.[A-Za-z]+$' >> proxy-domain.list
     - name: Get CN Rule-sets
       env:
-        CN_DOMAIN_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China_Domain.yaml
-        CN_IP_URL: https://raw.githubusercontent.com/RikudouPatrickstar/GeoIP2-CN/release/cncidr.yaml
+        CN_DOMAIN_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/China/China_All.list
       run: |
         cd ./rules/rule-sets
-        curl -sSL -4 --connect-timeout 10 $CN_DOMAIN_URL -o cn-domain.yaml
-        curl -sSL -4 --connect-timeout 10 $CN_IP_URL -o cn-ip.yaml
+        curl -sSL -4 --connect-timeout 10 $CN_DOMAIN_URL -o - | grep 'DOMAIN' >> cn-domain.list
     - name: Get Lan Rules
       env:
-        LAN_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.yaml
+        LAN_URL: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Lan/Lan.list
       run: |
         cd ./rules/rule-sets
-        echo 'payload:' > lan-domain.yaml
-        echo 'payload:' > lan-ip.yaml
-        curl -sSL -4 --connect-timeout 10 $LAN_URL -o - | grep 'DOMAIN' >> lan-domain.yaml
-        curl -sSL -4 --connect-timeout 10 $LAN_URL -o - | grep 'IP-CIDR' >> lan-ip.yaml
+        curl -sSL -4 --connect-timeout 10 $LAN_URL -o - | grep 'DOMAIN' >> lan-domain.list
+        curl -sSL -4 --connect-timeout 10 $LAN_URL -o - | grep 'IP-CIDR' >> lan-ip.list
+    - name: Get AI Rules
+      env:
+        AI_URL: https://raw.githubusercontent.com/ClaraCora/magicrule-backup/refs/heads/data/current/custom/Surge/ForeignAI.list
+      run: |
+        cd ./rules/rule-sets
+        curl -sSL -4 --connect-timeout 10 $AI_URL -o - | grep 'DOMAIN' >> ai.list
     - name: Remove IPv6 Rules
       run: |
         cd ./rules/rule-sets
-        sed -i '/#/d;/IP-CIDR6/d' *.yaml
+        sed -i '/#/d;/IP-CIDR6/d' *.list
     - name: Push Rule-sets
       run: |
         git add .
